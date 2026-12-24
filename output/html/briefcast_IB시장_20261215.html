@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEFCAST &#8212; IB시장 주요뉴스 2026.12.15</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00A85A;--g2:#00C06B;--dark:#1A2238;--navy:#1E2D4E;
+  --bg:#F2F4F7;--card:#fff;--bdr:#E4E8EE;
+  --t1:#191F28;--t2:#4E5968;--t3:#8B95A1;--lnk:#1A73E8;
+  --up:#E03030;--dn:#1A73E8;
+  --r:16px;--rm:10px;--max:600px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--t1);font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased}
+#nl{max-width:var(--max);margin:0 auto;background:var(--bg)}
+
+/* HEADER */
+.nl-head{background:linear-gradient(135deg,var(--dark) 0%,var(--navy) 55%,#0b3d22 100%);padding:22px 18px 18px;position:relative;overflow:hidden}
+.nl-head::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(0,192,107,.22) 0%,transparent 70%)}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;position:relative;z-index:1}
+.logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:.3px}
+.logo span{color:var(--g2)}
+.hdate{font-size:10px;color:rgba(255,255,255,.5);text-align:right;line-height:1.7;font-family:'DM Mono',monospace}
+.ntb{position:relative;z-index:1}
+.ned{font-size:9px;color:var(--g2);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.nti{font-size:20px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.3px;margin-bottom:10px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:2px 8px;font-size:9px;color:rgba(255,255,255,.6);font-weight:500}
+.chip.g{background:rgba(0,192,107,.18);border-color:rgba(0,192,107,.3);color:var(--g2)}
+
+/* SECTION TITLE */
+.stl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin:14px 14px 8px;display:flex;align-items:center;gap:8px}
+.stl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* ── MARKET ── */
+.mkt-w{padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.mgl{font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.mgl::before{content:'';width:3px;height:11px;background:var(--g);border-radius:2px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mw{grid-column:1/-1}
+.mc{background:var(--card);border-radius:var(--rm);padding:12px 13px;border:1px solid var(--bdr);position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rm) var(--rm) 0 0}
+.mc.up::before{background:var(--up)}
+.mc.dn::before{background:var(--dn)}
+.mc.flat::before{background:var(--t3)}
+.mcl{font-size:9px;font-weight:600;color:var(--t3);letter-spacing:.5px;margin-bottom:5px}
+.mcv{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1;margin-bottom:5px}
+.mc.up .mcv{color:var(--up)}
+.mc.dn .mcv{color:var(--dn)}
+.mc.flat .mcv{color:var(--t2)}
+.mcr{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mca{font-size:11px;font-weight:700}
+.mc.up .mca{color:var(--up)} .mc.dn .mca{color:var(--dn)} .mc.flat .mca{color:var(--t3)}
+.mcp{font-size:10px;font-weight:700}
+.mc.up .mcp{color:var(--up)} .mc.dn .mcp{color:var(--dn)} .mc.flat .mcp{color:var(--t3)}
+.mcpct{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.mc.up .mcpct{color:var(--up);background:rgba(224,48,48,.08)}
+.mc.dn .mcpct{color:var(--dn);background:rgba(26,115,232,.08)}
+.mc.flat .mcpct{color:var(--t3);background:var(--bg)}
+.mkt-src{font-size:8px;color:var(--t3);text-align:right;padding:5px 14px 0}
+
+/* ── NEWS ── */
+.ns{margin:0 14px 6px}
+.nsh{background:var(--card);border-radius:var(--r) var(--r) 0 0;padding:11px 14px 9px;border:1px solid var(--bdr);border-bottom:none;display:flex;align-items:center;justify-content:space-between}
+.nsk{font-size:14px;font-weight:800;color:var(--t1);letter-spacing:-.3px;display:flex;align-items:center;gap:7px}
+.nsk::before{content:'';width:3px;height:14px;background:var(--g);border-radius:3px;flex-shrink:0}
+.nsc{font-size:10px;color:var(--t3);font-weight:500;background:var(--bg);border-radius:20px;padding:2px 7px}
+.sb{background:var(--card);border:1px solid var(--bdr);border-top:none;overflow:hidden;border-radius:0 0 var(--r) var(--r);margin-bottom:10px}
+.art{display:flex;padding:12px 14px;border-bottom:1px solid var(--bdr);gap:10px;text-decoration:none;color:inherit;align-items:flex-start;transition:background .12s}
+.art:last-child{border-bottom:none}
+.art:active,.art:hover{background:#f5faf7}
+.an{font-size:11px;font-weight:800;color:var(--g);flex-shrink:0;width:18px;padding-top:1px;font-family:'DM Mono',monospace}
+.ac{flex:1;min-width:0}
+.ah{font-size:14px;font-weight:700;line-height:1.5;color:var(--t1);margin-bottom:4px;letter-spacing:-.1px}
+.am{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.asrc{font-size:9px;font-weight:700;color:var(--g);background:rgba(0,168,90,.08);padding:1px 6px;border-radius:3px}
+.atm{font-size:9px;color:var(--t3);font-family:'DM Mono',monospace}
+.au{font-size:9px;color:var(--lnk);font-family:'DM Mono',monospace;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aa{flex-shrink:0;color:var(--bdr);font-size:13px;align-self:center}
+
+/* FOOTER */
+.nft{background:var(--card);margin:14px;border-radius:var(--r);padding:14px;border:1px solid var(--bdr);display:flex;align-items:center;gap:10px}
+.ffi{width:32px;height:32px;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.fft{flex:1}
+.ffn{font-size:11px;font-weight:800;color:var(--t1);margin-bottom:1px}
+.ffn span{color:var(--g)}
+.ffs{font-size:9px;color:var(--t3);line-height:1.5}
+.ffd{font-size:9px;color:var(--t3);text-align:right;line-height:1.6;font-family:'DM Mono',monospace;flex-shrink:0;white-space:pre}
+.tbn{background:#EAF7F0;border:1px solid #B7E4CC;border-radius:var(--rm);margin:14px;padding:11px 13px;display:flex;align-items:center;gap:8px}
+.tbn .i{font-size:15px;flex-shrink:0}
+.tbn .t{font-size:12px;font-weight:700;color:#0B6B3A;line-height:1.45}
+.pad{height:20px}
+</style>
+</head>
+<body>
+<div id="nl">
+
+<div class="nl-head">
+  <div class="hrow">
+    <div class="logo">BRIEF<span>CAST</span></div>
+    <div class="hdate">2026.12.15 Tuesday<br>24h 이내 기사</div>
+  </div>
+  <div class="ntb">
+    <div class="ned">IB시장 Edition · Vol.2026-12-15</div>
+    <div class="nti">IB시장 주요뉴스</div>
+    <div class="chips"><span class="chip g">IB 투자</span><span class="chip g">M&amp;A</span><span class="chip g">생산적금융</span><span class="chip g">지분투자</span><span class="chip g">기업금융</span><span class="chip g">금리</span><span class="chip g">주식</span><span class="chip g">채권</span><span class="chip g">부동산</span><span class="chip g">글로벌 경제</span><span class="chip g">하나은행</span><span class="chip g">하나금융</span></div>
+  </div>
+</div>
+
+
+<div class="stl">전일 종가 · 전전일 대비 등락</div>
+<div class="mkt-w">
+
+  <div>
+    <div class="mgl">뉴욕 증시</div>
+    <div class="mg">
+      <div class="mc dn">
+        <div class="mcl">Dow Jones</div>
+        <div class="mcv">48,499.55</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-494.33</span>
+          <span class="mcpct">-1.01%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">S&amp;P 500</div>
+        <div class="mcv">6,984.58</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-81.59</span>
+          <span class="mcpct">-1.15%</span>
+        </div>
+      </div>
+      <div class="mc dn mw">
+        <div class="mcl">Nasdaq</div>
+        <div class="mcv">23,308.75</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-279.21</span>
+          <span class="mcpct">-1.18%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="mgl">유럽·아시아</div>
+    <div class="mg">
+      <div class="mc dn">
+        <div class="mcl">FTSE 100</div>
+        <div class="mcv">10,757.71</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-33.19</span>
+          <span class="mcpct">-0.31%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">DAX</div>
+        <div class="mcv">25,358.32</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+42.72</span>
+          <span class="mcpct">+0.17%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">Nikkei 225</div>
+        <div class="mcv">57,564.61</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-2,249.43</span>
+          <span class="mcpct">-3.76%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">Hang Seng</div>
+        <div class="mcv">22,227.41</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-197.02</span>
+          <span class="mcpct">-0.88%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">Shanghai Comp.</div>
+        <div class="mcv">3,629.10</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-23.61</span>
+          <span class="mcpct">-0.65%</span>
+        </div>
+      </div>
+      <div class="mc dn mw">
+        <div class="mcl">코스피</div>
+        <div class="mcv">5,064.32</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-286.77</span>
+          <span class="mcpct">-5.36%</span>
+        </div>
+      </div>
+      <div class="mc dn mw">
+        <div class="mcl">코스닥</div>
+        <div class="mcv">707.88</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-25.90</span>
+          <span class="mcpct">-3.53%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="mgl">환율</div>
+    <div class="mg">
+      <div class="mc dn mw">
+        <div class="mcl">USD/KRW</div>
+        <div class="mcv">1,324.04</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-1.87</span>
+          <span class="mcpct">-0.14%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">JPY/KRW</div>
+        <div class="mcv">8.1630</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-0.04</span>
+          <span class="mcpct">-0.53%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">USD/JPY</div>
+        <div class="mcv">161.72</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+0.16</span>
+          <span class="mcpct">+0.10%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mkt-src">출처: Google Finance &nbsp;|&nbsp; 전전일 종가 대비 &nbsp;|&nbsp; 상승<span style="color:var(--up)">■</span> 하락<span style="color:var(--dn)">■</span></div>
+
+
+<div class="stl" style="margin-top:14px">뉴스
+  <span style="font-size:9px;color:var(--t3);font-weight:400;text-transform:none;letter-spacing:0">
+    &#8212; 총 45건 · 기사 없는 키워드 미표시
+  </span>
+</div>
+
+
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">IB 투자</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141706117440102593" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">SKS PE, 성진종합전기 투자 본계약 체결…연내 클로징</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 17:23</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/Xes7Lv" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[특징주] 아주IB투자, 창투사 매수세 확산에 급등...운용자산 2.5조원 국내 톱5 VC 부각</div>
+        <div class="am"><span class="asrc">와이드경제</span><span class="atm">2026.12.14 10:51</span></div>
+        <span class="au">https://is.gd/Xes7Lv</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/SuoXwN" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">SV인베스트먼트 29% 폭등랠리…창업투자株 매수세 확산</div>
+        <div class="am"><span class="asrc">핀포인트뉴스</span><span class="atm">2026.12.14 09:11</span></div>
+        <span class="au">https://is.gd/SuoXwN</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">M&amp;A</div>
+    <div class="nsc">5건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/iFrFLi" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">'몸집' 줄이는 대기업…매각 기업엔 성장 기회일까</div>
+        <div class="am"><span class="asrc">뉴시스</span><span class="atm">2026.12.15 07:01</span></div>
+        <span class="au">https://is.gd/iFrFLi</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/yI9VUo" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">&quot;중장기 전망 밝다&quot;…삼전 모덱서스 인수로 본 LG전자 밸류 [분석+]</div>
+        <div class="am"><span class="asrc">한국경제</span><span class="atm">2026.12.15 06:30</span></div>
+        <span class="au">https://is.gd/yI9VUo</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/X43ZKH" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">구다이글로벌, IPO 앞두고 '스킨1004' 투자자 지분 사들인다</div>
+        <div class="am"><span class="asrc">뉴스저널리즘</span><span class="atm">2026.12.15 06:05</span></div>
+        <span class="au">https://is.gd/X43ZKH</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/2VaNuH" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">스타우드캐피탈, ESR 이어 호주 대형 부동산회사 '렌드리스' 경영권 인수 추진 外 - SPI - 상업용 부동산 콘텐츠 &amp; 데이터 애널리틱스</div>
+        <div class="am"><span class="asrc">SPI - 상업용 부동산 콘텐츠 &amp; 데이터 애널리틱스</span><span class="atm">2026.12.15 05:32</span></div>
+        <span class="au">https://is.gd/2VaNuH</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141116012800109427" target="_blank" rel="noopener">
+      <div class="an">05</div>
+      <div class="ac">
+        <div class="ah">[TS트릴리온 로아앤코그룹 편입] 1년 만에 손바뀜, 연쇄 M&amp;A 대열 합류</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 15:18</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">생산적금융</div>
+    <div class="nsc">5건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/Cejg16" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[국민성장펀드] 10조원 증액에도 저리대출 동결…중기 몫 확대 과제</div>
+        <div class="am"><span class="asrc">딜사이트</span><span class="atm">2026.12.15 07:00</span></div>
+        <span class="au">https://is.gd/Cejg16</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141331040080106017" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[금융권 생산적금융 점검] 우리금융, 초반 이행률 이끈 우리은행 기업대출</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 16:30</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/y9CI3f" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">[기자수첩] 숫자에 취한 국민성장펀드 : 네이버 블로그</div>
+        <div class="am"><span class="asrc">Naver Blog</span><span class="atm">2026.12.14 22:01</span></div>
+        <span class="au">https://is.gd/y9CI3f</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612140735507740106678" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">[금융권 생산적금융 점검] 신한금융, 연간 '8조' 투자 전망…목표치 두 배 넘긴다</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 11:25</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/M0IZLs" target="_blank" rel="noopener">
+      <div class="an">05</div>
+      <div class="ac">
+        <div class="ah">우리금융, 생산적 금융 33조 공급…내년엔 19조 더 푼다</div>
+        <div class="am"><span class="asrc">매일경제 마켓</span><span class="atm">2026.12.14 16:30</span></div>
+        <span class="au">https://is.gd/M0IZLs</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">지분투자</div>
+    <div class="nsc">5건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/Pzzhev" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">크레센도·VIG에 맥쿼리도 채비…내년 PEF 펀드레이징은 '중대형' 각축전</div>
+        <div class="am"><span class="asrc">인베스트조선</span><span class="atm">2026.12.15 07:03</span></div>
+        <span class="au">https://is.gd/Pzzhev</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/AtVgxM" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">“전쟁·관세로 PEF 엑시트 불확실…글로벌 LP, 현금흐름 최우선시” [시그널]</div>
+        <div class="am"><span class="asrc">서울경제</span><span class="atm">2026.12.15 01:05</span></div>
+        <span class="au">https://is.gd/AtVgxM</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141357357200106114" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">[LP Radar] 캠코, 자본확충형 PEF 투자 성과 윤곽…신규 출자 병행</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 14:40</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141419199800106781" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">MBK, 국민연금 GP 평가기준 강화에 5년 출자 제한 전망...누적 투자손익은 플러스</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 14:45</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/IUamdj" target="_blank" rel="noopener">
+      <div class="an">05</div>
+      <div class="ac">
+        <div class="ah">&quot;벤처투자 선순환 구조 시급… 상장 이후 자금 물꼬 터야&quot; [fn이 만난 사람]</div>
+        <div class="am"><span class="asrc">파이낸셜뉴스</span><span class="atm">2026.12.14 18:51</span></div>
+        <span class="au">https://is.gd/IUamdj</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">기업금융</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/5fmbsbe" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">기업 3곳 중 1곳 &quot;자금 충당 어렵다&quot;...고금리·매출부진 이중고</div>
+        <div class="am"><span class="asrc">마켓인</span><span class="atm">2026.12.15 06:00</span></div>
+        <span class="au">https://is.gd/5fmbsbe</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/P08Vee" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">KB국민은행 인니법인 &quot;신디케이트론 확대해 기업금융 사업 강화&quot;</div>
+        <div class="am"><span class="asrc">파이낸셜뉴스</span><span class="atm">2026.12.14 17:28</span></div>
+        <span class="au">https://is.gd/P08Vee</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/A9Dp9R" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">기업은 부도·서민은 연체 … 금융권으로 부실 번진다</div>
+        <div class="am"><span class="asrc">매일경제</span><span class="atm">2026.12.14 17:39</span></div>
+        <span class="au">https://is.gd/A9Dp9R</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">금리</div>
+    <div class="nsc">4건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/ypR0vq" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">&quot;내년 성장률 높은데 금리 내리겠나… 환율은 박스권서 변동성 클 것&quot;</div>
+        <div class="am"><span class="asrc">조선일보</span><span class="atm">2026.12.15 00:37</span></div>
+        <span class="au">https://is.gd/ypR0vq</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/RgIx7j" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">기준금리 3.25% 시대…은행권, 연 4% 예금으로 자금 확보 경쟁</div>
+        <div class="am"><span class="asrc">이지경제</span><span class="atm">2026.12.14 18:04</span></div>
+        <span class="au">https://is.gd/RgIx7j</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/rbYnQS" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">한은 기준금리 3.25% 인상 이후… 15일 의사록 공개, 내년 1월이 분수령</div>
+        <div class="am"><span class="asrc">이뉴스코리아</span><span class="atm">2026.12.14 13:37</span></div>
+        <span class="au">https://is.gd/rbYnQS</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/XstVYe" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">은행도 예금금리 4%대…깊어지는 저축은행의 고민</div>
+        <div class="am"><span class="asrc">대한데일리</span><span class="atm">2026.12.14 11:24</span></div>
+        <span class="au">https://is.gd/XstVYe</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">주식</div>
+    <div class="nsc">5건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/1zmcTJ" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">나스닥 1.4% 오르다 하락 마감… AI 투자·고금리 우려에 뉴욕증시 3대 지수 1%대 하락</div>
+        <div class="am"><span class="asrc">조선일보</span><span class="atm">2026.12.15 07:31</span></div>
+        <span class="au">https://is.gd/1zmcTJ</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/3YkpW8" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[서울데이터랩] 미 증시 일제히 하락 마감…반도체 급락에 나스닥 1%대 밀려</div>
+        <div class="am"><span class="asrc">서울신문</span><span class="atm">2026.12.15 06:12</span></div>
+        <span class="au">https://is.gd/3YkpW8</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/BHg91O" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">[뉴욕증시]기술주 반등에 일제히 상승…나스닥 1.2% ↑</div>
+        <div class="am"><span class="asrc">아시아경제</span><span class="atm">2026.12.15 00:12</span></div>
+        <span class="au">https://is.gd/BHg91O</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/oYaUYs" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">[마감시황] 코스피,저가 매수세에 1.32% 반등...코스닥 3.71% 상승</div>
+        <div class="am"><span class="asrc">한양경제</span><span class="atm">2026.12.14 18:08</span></div>
+        <span class="au">https://is.gd/oYaUYs</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/t1sLKG" target="_blank" rel="noopener">
+      <div class="an">05</div>
+      <div class="ac">
+        <div class="ah">[오늘의증시] 12월14일 코스피 코스닥</div>
+        <div class="am"><span class="asrc">뉴스1</span><span class="atm">2026.12.14 15:37</span></div>
+        <span class="au">https://is.gd/t1sLKG</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">채권</div>
+    <div class="nsc">5건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141327467600109437" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[Market Watch] 수요예측 없이 찍는 공모채 27조…대형 증권사도 발행</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 15:10</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141403465880109542" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[Korean Paper] 사모로 물꼬 튼 쏘카, 공모 외화채 문턱 넘을까</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 15:00</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/Kp2lel" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">왜 지금 우리는 국채 금리를 봐야 할까?</div>
+        <div class="am"><span class="asrc">네이버페이 머니스토리</span><span class="atm">2026.12.14 20:08</span></div>
+        <span class="au">https://is.gd/Kp2lel</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141308290120108126" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">[Market Watch] 회사채 캡티브 규정 변화에 주관사단 축소 조짐</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 13:48</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/FV1vBY" target="_blank" rel="noopener">
+      <div class="an">05</div>
+      <div class="ac">
+        <div class="ah">한은 추가 긴축 예고에도 국고채 금리 하락세…채권시장 달라진 셈법</div>
+        <div class="am"><span class="asrc">아주경제</span><span class="atm">2026.12.14 17:01</span></div>
+        <span class="au">https://is.gd/FV1vBY</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">부동산</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141606019280104585" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[건설부동산 인사풍향계] 한국토지신탁, 미래전략실 신설…안정 속 신사업 모색</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 16:44</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141507422560106914" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[건설부동산 풍향계] 용퇴 밝힌 정승회 코람코신탁 대표, 리더쉽 공백 생길까</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 16:16</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141114428480104777" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">[BNK증권 차기 리더는] 'PF 1세대' 김기형 낙점, 부동산금융 체질개선 이어간다</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 15:02</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">글로벌 경제</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/W0W6Te" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">美 경제에 '굿뉴스'인데…코스피에는 '배드뉴스'?</div>
+        <div class="am"><span class="asrc">뉴시스</span><span class="atm">2026.12.15 07:00</span></div>
+        <span class="au">https://is.gd/W0W6Te</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/kUgG1M" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">다우존스 선물 상승… AI 기업 실적·미국 경제지표 주목</div>
+        <div class="am"><span class="asrc">www.tmgm.com</span><span class="atm">2026.12.14 18:20</span></div>
+        <span class="au">https://is.gd/kUgG1M</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/9jai0i" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">마스터카드(MA), 2027년 세계경제 3.5% 성장 전망…글로벌 소비 회복력 주목</div>
+        <div class="am"><span class="asrc">제민일보</span><span class="atm">2026.12.14 07:39</span></div>
+        <span class="au">https://is.gd/9jai0i</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">하나금융</div>
+    <div class="nsc">4건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/IoRuOG" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[4대금융 CEO 인사지도①] 리딩금융 쟁투, KB-신한의 선택은 '파격과 안정'</div>
+        <div class="am"><span class="asrc">뉴스투데이</span><span class="atm">2026.12.15 07:00</span></div>
+        <span class="au">https://is.gd/IoRuOG</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202612141015520240103143" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[4대 금융 인사 코드] 적자 보험사 CEO 줄줄이 연임…실적보다 체질 개선</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.12.14 14:48</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/FPvv3P" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">차기 회장 노린 ‘후계 구도’···신한·하나금융, 은행·증권 교차 인사</div>
+        <div class="am"><span class="asrc">스마트비즈</span><span class="atm">2026.12.14 14:18</span></div>
+        <span class="au">https://is.gd/FPvv3P</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/lTHbzV" target="_blank" rel="noopener">
+      <div class="an">04</div>
+      <div class="ac">
+        <div class="ah">하나금융, 청라 이전 직원에 최대 3억원 사내대출…교통비도 지원</div>
+        <div class="am"><span class="asrc">연합인포맥스</span><span class="atm">2026.12.14 08:38</span></div>
+        <span class="au">https://is.gd/lTHbzV</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+
+<div class="tbn">
+  <div class="i">📩</div>
+  <div class="t">더벨 기사에 대한 추가 정보가 필요하신 경우 별도 요청 부탁드립니다.</div>
+</div>
+
+<div class="nft">
+  <div class="ffi">📊</div>
+  <div class="fft">
+    <div class="ffn">BRIEF<span>CAST</span> · IB시장 주요뉴스</div>
+    <div class="ffs">Google News RSS · 24시간 이내 기사 · is.gd URL 단축<br>시황: 전일 종가 / 전전일 대비 등락</div>
+  </div>
+  <div class="ffd">2026.12.15&#10;2026년 12월 15일 07:30 생성</div>
+</div>
+<div class="pad"></div>
+
+</div>
+</body>
+</html>

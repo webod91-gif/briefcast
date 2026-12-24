@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEFCAST &#8212; Project Synergy 주요뉴스 2026.11.30</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00A85A;--g2:#00C06B;--dark:#1A2238;--navy:#1E2D4E;
+  --bg:#F2F4F7;--card:#fff;--bdr:#E4E8EE;
+  --t1:#191F28;--t2:#4E5968;--t3:#8B95A1;--lnk:#1A73E8;
+  --up:#E03030;--dn:#1A73E8;
+  --r:16px;--rm:10px;--max:600px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--t1);font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased}
+#nl{max-width:var(--max);margin:0 auto;background:var(--bg)}
+
+/* HEADER */
+.nl-head{background:linear-gradient(135deg,var(--dark) 0%,var(--navy) 55%,#0b3d22 100%);padding:22px 18px 18px;position:relative;overflow:hidden}
+.nl-head::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(0,192,107,.22) 0%,transparent 70%)}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;position:relative;z-index:1}
+.logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:.3px}
+.logo span{color:var(--g2)}
+.hdate{font-size:10px;color:rgba(255,255,255,.5);text-align:right;line-height:1.7;font-family:'DM Mono',monospace}
+.ntb{position:relative;z-index:1}
+.ned{font-size:9px;color:var(--g2);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.nti{font-size:20px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.3px;margin-bottom:10px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:2px 8px;font-size:9px;color:rgba(255,255,255,.6);font-weight:500}
+.chip.g{background:rgba(0,192,107,.18);border-color:rgba(0,192,107,.3);color:var(--g2)}
+
+/* SECTION TITLE */
+.stl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin:14px 14px 8px;display:flex;align-items:center;gap:8px}
+.stl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* ── MARKET ── */
+.mkt-w{padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.mgl{font-size:10px;font-weight:700;color:var(--t2);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.mgl::before{content:'';width:3px;height:11px;background:var(--g);border-radius:2px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mw{grid-column:1/-1}
+.mc{background:var(--card);border-radius:var(--rm);padding:12px 13px;border:1px solid var(--bdr);position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rm) var(--rm) 0 0}
+.mc.up::before{background:var(--up)}
+.mc.dn::before{background:var(--dn)}
+.mc.flat::before{background:var(--t3)}
+.mcl{font-size:9px;font-weight:600;color:var(--t3);letter-spacing:.5px;margin-bottom:5px}
+.mcv{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1;margin-bottom:5px}
+.mc.up .mcv{color:var(--up)}
+.mc.dn .mcv{color:var(--dn)}
+.mc.flat .mcv{color:var(--t2)}
+.mcr{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mca{font-size:11px;font-weight:700}
+.mc.up .mca{color:var(--up)} .mc.dn .mca{color:var(--dn)} .mc.flat .mca{color:var(--t3)}
+.mcp{font-size:10px;font-weight:700}
+.mc.up .mcp{color:var(--up)} .mc.dn .mcp{color:var(--dn)} .mc.flat .mcp{color:var(--t3)}
+.mcpct{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.mc.up .mcpct{color:var(--up);background:rgba(224,48,48,.08)}
+.mc.dn .mcpct{color:var(--dn);background:rgba(26,115,232,.08)}
+.mc.flat .mcpct{color:var(--t3);background:var(--bg)}
+.mkt-src{font-size:8px;color:var(--t3);text-align:right;padding:5px 14px 0}
+
+/* ── NEWS ── */
+.ns{margin:0 14px 6px}
+.nsh{background:var(--card);border-radius:var(--r) var(--r) 0 0;padding:11px 14px 9px;border:1px solid var(--bdr);border-bottom:none;display:flex;align-items:center;justify-content:space-between}
+.nsk{font-size:14px;font-weight:800;color:var(--t1);letter-spacing:-.3px;display:flex;align-items:center;gap:7px}
+.nsk::before{content:'';width:3px;height:14px;background:var(--g);border-radius:3px;flex-shrink:0}
+.nsc{font-size:10px;color:var(--t3);font-weight:500;background:var(--bg);border-radius:20px;padding:2px 7px}
+.sb{background:var(--card);border:1px solid var(--bdr);border-top:none;overflow:hidden;border-radius:0 0 var(--r) var(--r);margin-bottom:10px}
+.art{display:flex;padding:12px 14px;border-bottom:1px solid var(--bdr);gap:10px;text-decoration:none;color:inherit;align-items:flex-start;transition:background .12s}
+.art:last-child{border-bottom:none}
+.art:active,.art:hover{background:#f5faf7}
+.an{font-size:11px;font-weight:800;color:var(--g);flex-shrink:0;width:18px;padding-top:1px;font-family:'DM Mono',monospace}
+.ac{flex:1;min-width:0}
+.ah{font-size:14px;font-weight:700;line-height:1.5;color:var(--t1);margin-bottom:4px;letter-spacing:-.1px}
+.am{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.asrc{font-size:9px;font-weight:700;color:var(--g);background:rgba(0,168,90,.08);padding:1px 6px;border-radius:3px}
+.atm{font-size:9px;color:var(--t3);font-family:'DM Mono',monospace}
+.au{font-size:9px;color:var(--lnk);font-family:'DM Mono',monospace;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aa{flex-shrink:0;color:var(--bdr);font-size:13px;align-self:center}
+
+/* FOOTER */
+.nft{background:var(--card);margin:14px;border-radius:var(--r);padding:14px;border:1px solid var(--bdr);display:flex;align-items:center;gap:10px}
+.ffi{width:32px;height:32px;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.fft{flex:1}
+.ffn{font-size:11px;font-weight:800;color:var(--t1);margin-bottom:1px}
+.ffn span{color:var(--g)}
+.ffs{font-size:9px;color:var(--t3);line-height:1.5}
+.ffd{font-size:9px;color:var(--t3);text-align:right;line-height:1.6;font-family:'DM Mono',monospace;flex-shrink:0;white-space:pre}
+.tbn{background:#EAF7F0;border:1px solid #B7E4CC;border-radius:var(--rm);margin:14px;padding:11px 13px;display:flex;align-items:center;gap:8px}
+.tbn .i{font-size:15px;flex-shrink:0}
+.tbn .t{font-size:12px;font-weight:700;color:#0B6B3A;line-height:1.45}
+.pad{height:20px}
+</style>
+</head>
+<body>
+<div id="nl">
+
+<div class="nl-head">
+  <div class="hrow">
+    <div class="logo">BRIEF<span>CAST</span></div>
+    <div class="hdate">2026.11.30 Monday<br>24h 이내 기사</div>
+  </div>
+  <div class="ntb">
+    <div class="ned">Project Synergy Edition · Vol.2026-11-30</div>
+    <div class="nti">Project Synergy 주요뉴스</div>
+    <div class="chips"><span class="chip g">삼성그룹</span><span class="chip g">현대차</span><span class="chip g">SK그룹</span><span class="chip g">LG그룹</span><span class="chip g">포스코</span><span class="chip g">GS그룹</span><span class="chip g">GS건설</span><span class="chip g">한화</span><span class="chip g">롯데</span><span class="chip g">KCC</span><span class="chip g">HD현대</span><span class="chip g">DL</span><span class="chip g">한진그룹</span><span class="chip g">LS그룹</span><span class="chip g">신세계그룹</span><span class="chip g">CJ그룹</span><span class="chip g">하나은행</span><span class="chip g">하나금융</span></div>
+  </div>
+</div>
+
+
+<div class="stl">전일 종가 · 전전일 대비 등락</div>
+<div class="mkt-w">
+
+  <div>
+    <div class="mgl">뉴욕 증시</div>
+    <div class="mg">
+      <div class="mc up">
+        <div class="mcl">Dow Jones</div>
+        <div class="mcv">50,774.94</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+591.99</span>
+          <span class="mcpct">+1.18%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">S&amp;P 500</div>
+        <div class="mcv">7,297.49</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+114.71</span>
+          <span class="mcpct">+1.60%</span>
+        </div>
+      </div>
+      <div class="mc up mw">
+        <div class="mcl">Nasdaq</div>
+        <div class="mcv">24,129.50</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+543.70</span>
+          <span class="mcpct">+2.31%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="mgl">유럽·아시아</div>
+    <div class="mg">
+      <div class="mc up">
+        <div class="mcl">FTSE 100</div>
+        <div class="mcv">10,698.80</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+89.50</span>
+          <span class="mcpct">+0.84%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">DAX</div>
+        <div class="mcv">25,441.24</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+225.72</span>
+          <span class="mcpct">+0.90%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">Nikkei 225</div>
+        <div class="mcv">58,711.11</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+1,211.95</span>
+          <span class="mcpct">+2.11%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">Hang Seng</div>
+        <div class="mcv">22,694.77</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+467.89</span>
+          <span class="mcpct">+2.11%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">Shanghai Comp.</div>
+        <div class="mcv">3,606.49</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+129.60</span>
+          <span class="mcpct">+3.73%</span>
+        </div>
+      </div>
+      <div class="mc up mw">
+        <div class="mcl">코스피</div>
+        <div class="mcv">4,915.68</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+204.47</span>
+          <span class="mcpct">+4.34%</span>
+        </div>
+      </div>
+      <div class="mc up mw">
+        <div class="mcl">코스닥</div>
+        <div class="mcv">708.99</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+53.28</span>
+          <span class="mcpct">+8.13%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="mgl">환율</div>
+    <div class="mg">
+      <div class="mc dn mw">
+        <div class="mcl">USD/KRW</div>
+        <div class="mcv">1,333.09</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-10.44</span>
+          <span class="mcpct">-0.78%</span>
+        </div>
+      </div>
+      <div class="mc dn">
+        <div class="mcl">JPY/KRW</div>
+        <div class="mcv">8.3350</div>
+        
+        <div class="mcr">
+          <span class="mca">▼</span>
+          <span class="mcp">-0.11</span>
+          <span class="mcpct">-1.28%</span>
+        </div>
+      </div>
+      <div class="mc up">
+        <div class="mcl">USD/JPY</div>
+        <div class="mcv">159.47</div>
+        
+        <div class="mcr">
+          <span class="mca">▲</span>
+          <span class="mcp">+0.18</span>
+          <span class="mcpct">+0.12%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mkt-src">출처: Google Finance &nbsp;|&nbsp; 전전일 종가 대비 &nbsp;|&nbsp; 상승<span style="color:var(--up)">■</span> 하락<span style="color:var(--dn)">■</span></div>
+
+
+<div class="stl" style="margin-top:14px">뉴스
+  <span style="font-size:9px;color:var(--t3);font-weight:400;text-transform:none;letter-spacing:0">
+    &#8212; 총 52건 · 기사 없는 키워드 미표시
+  </span>
+</div>
+
+
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">삼성그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/VTodut" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[삼성그룹 인사] ⑥중공업, '물산 TF 출신' 부사장' 승진…FLNG 수행력에 무게</div>
+        <div class="am"><span class="asrc">FETV</span><span class="atm">2026.11.30 07:00</span></div>
+        <span class="au">https://is.gd/VTodut</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/3fRnNO" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">삼성전자, CES 2027서 첫 휴머노이드 로봇 공개 추진</div>
+        <div class="am"><span class="asrc">로봇신문</span><span class="atm">2026.11.30 00:09</span></div>
+        <span class="au">https://is.gd/3fRnNO</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202611291655096640106427" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">삼성전자 디지털헬스 4년 만에 수장 교체, '사업화' 방점</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.11.29 17:18</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">현대차</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/SGaPFV" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">&quot;中 BYD, 글로벌 완성차 첫 4위…현대차그룹 바짝 추격&quot;</div>
+        <div class="am"><span class="asrc">뉴스버스</span><span class="atm">2026.11.30 06:46</span></div>
+        <span class="au">https://is.gd/SGaPFV</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/TiHgvz" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">'주가조작 패가망신' 엄단 국면에…현대차證 애널 차명거래 적발</div>
+        <div class="am"><span class="asrc">KB Think</span><span class="atm">2026.11.30 06:30</span></div>
+        <span class="au">https://is.gd/TiHgvz</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/okoyP5" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">KGM 곽재선이 ‘30년 기아맨ʼ 이순남에 거는 기대</div>
+        <div class="am"><span class="asrc">한국금융신문</span><span class="atm">2026.11.30 00:00</span></div>
+        <span class="au">https://is.gd/okoyP5</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">SK그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/3oVYUG" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">SK온, 헝가리서 발달장애인 음악축제 3년 연속 개최</div>
+        <div class="am"><span class="asrc">디일렉</span><span class="atm">2026.11.29 21:06</span></div>
+        <span class="au">https://is.gd/3oVYUG</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/do2AHN" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">최태원 화해 요청 거부한 노소영…“마침표는 법원 판단이어야”</div>
+        <div class="am"><span class="asrc">재외동포신문</span><span class="atm">2026.11.29 16:47</span></div>
+        <span class="au">https://is.gd/do2AHN</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/t1ubX1" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">SK, AI 동맹 외연 확장…기업가치 100조 목표</div>
+        <div class="am"><span class="asrc">스페셜경제</span><span class="atm">2026.11.29 15:24</span></div>
+        <span class="au">https://is.gd/t1ubX1</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">LG그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/4omnWT" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">아프리카 공략 승부수…LG전자 '알제리산' 세탁기 튀니지 첫 수출</div>
+        <div class="am"><span class="asrc">한국신용신문</span><span class="atm">2026.11.30 05:21</span></div>
+        <span class="au">https://is.gd/4omnWT</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/KRPlg0" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">LG전자, 멕시코 대학에 미래 세대 위한 '브랜드 체험공간' 조성</div>
+        <div class="am"><span class="asrc">파이낸셜신문</span><span class="atm">2026.11.29 16:32</span></div>
+        <span class="au">https://is.gd/KRPlg0</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/EH1Y63" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">LG전자, 멕시코 생산거점 넘어 소비시장 공략…‘미래 고객’ 선점</div>
+        <div class="am"><span class="asrc">시사1</span><span class="atm">2026.11.29 14:03</span></div>
+        <span class="au">https://is.gd/EH1Y63</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">포스코</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/8bPD3k" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">포스코 STS 코일센터, 12월 유통가격 정상화 추진</div>
+        <div class="am"><span class="asrc">스틸데일리</span><span class="atm">2026.11.30 05:00</span></div>
+        <span class="au">https://is.gd/8bPD3k</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/gLkVUE" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">포스코, AI 인프라서 신수요 발굴…철강 미래소재 공략 속도</div>
+        <div class="am"><span class="asrc">이데일리TV</span><span class="atm">2026.11.30 03:00</span></div>
+        <span class="au">https://is.gd/gLkVUE</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/ZWz0Pg" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">포스코, 위법 상수도 법적 책임 안 지고 노후 비용 1천500억 포항시에 전가하나</div>
+        <div class="am"><span class="asrc">영남경제</span><span class="atm">2026.11.29 18:33</span></div>
+        <span class="au">https://is.gd/ZWz0Pg</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">GS그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/2lQkZS" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">'메가프로젝트' AIDC 착공한 GS, 에너지 발전 기반 미래사업 노린다</div>
+        <div class="am"><span class="asrc">한국일보</span><span class="atm">2026.11.29 18:02</span></div>
+        <span class="au">https://is.gd/2lQkZS</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/CpA4Gs" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">GS칼텍스, 여수 취약계층에 겨울나기 지원 ‘온정’</div>
+        <div class="am"><span class="asrc">남도일보</span><span class="atm">2026.11.29 16:50</span></div>
+        <span class="au">https://is.gd/CpA4Gs</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/AftSOA" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">GS, 동해 AI 데이터센터 착공…총 30조 투자</div>
+        <div class="am"><span class="asrc">연합인포맥스</span><span class="atm">2026.11.28 13:35</span></div>
+        <span class="au">https://is.gd/AftSOA</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">GS건설</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/GPvFjg" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">두산 EFC 선매입…GS건설 PF 출구 가시화</div>
+        <div class="am"><span class="asrc">블로터</span><span class="atm">2026.11.29 11:53</span></div>
+        <span class="au">https://is.gd/GPvFjg</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/cL6e5f" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">GS건설, 견본주택→자이 주거문화 체험공간 ‘탈바꿈’</div>
+        <div class="am"><span class="asrc">대한경제</span><span class="atm">2026.11.29 10:39</span></div>
+        <span class="au">https://is.gd/cL6e5f</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202611261419305600107369" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">에너지머티리얼즈 판다던 GS건설, 왜 파산으로 돌아섰나</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.11.27 07:53</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">한화</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/0gTn6O" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">[10월 생보사 GA M/S] 한화생명금융서비스…3개월 연속 비중 키운 KB라이프 24.6% 선두 유지, 메트라이프·라이나 약진</div>
+        <div class="am"><span class="asrc">보험저널</span><span class="atm">2026.11.30 06:40</span></div>
+        <span class="au">https://is.gd/0gTn6O</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/gCGYFK" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">조선 3사 수장 인사…‘잘나갈때 바꾼’ 삼성重, ‘그대로 가는’ 한화오션, ‘역할 나눈’ HD현대</div>
+        <div class="am"><span class="asrc">대한경제</span><span class="atm">2026.11.30 05:20</span></div>
+        <span class="au">https://is.gd/gCGYFK</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/ANcoQy" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">한화생명, '위케어리셋' 성과공유회 개최</div>
+        <div class="am"><span class="asrc">한화그룹</span><span class="atm">2026.11.30 05:34</span></div>
+        <span class="au">https://is.gd/ANcoQy</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">롯데</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/wBA8zj" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">롯데웰푸드, 푸드사업 경영체제 손질…'적자 탈출' 시험대</div>
+        <div class="am"><span class="asrc">비즈워치</span><span class="atm">2026.11.30 07:20</span></div>
+        <span class="au">https://is.gd/wBA8zj</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/tkyqC4" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">롯데멤버스, 롯데모바일상품권 앱 통합…서비스 연계 강화</div>
+        <div class="am"><span class="asrc">연합뉴스 한민족센터</span><span class="atm">2026.11.30 06:00</span></div>
+        <span class="au">https://is.gd/tkyqC4</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/JwVlBM" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">‘사장 승진ʼ 보폭 넓힌 신유열…롯데바이오로직스 ‘실적 반등ʼ 시험대</div>
+        <div class="am"><span class="asrc">한국금융신문</span><span class="atm">2026.11.30 00:00</span></div>
+        <span class="au">https://is.gd/JwVlBM</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">KCC</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/vuXJh3" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">KCC, 제조 현장 개선 성과로 국가품질경영대회서 8개 상 수상</div>
+        <div class="am"><span class="asrc">대한경제</span><span class="atm">2026.11.29 11:37</span></div>
+        <span class="au">https://is.gd/vuXJh3</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202611271134256240107288" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">[Company Watch] KCC건설, '임차인 확보' 물류센터로 일감 안정성 높인다</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.11.27 11:54</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/LhVH26" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">KCC건설, 1436억2200만원 규모 부천 NH물류센터 신축공사 수주</div>
+        <div class="am"><span class="asrc">디지털투데이</span><span class="atm">2026.11.27 10:41</span></div>
+        <span class="au">https://is.gd/LhVH26</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">HD현대</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/ZZG7uP" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">HD현대 빠지자 인도 조선 프로젝트 축소…코친조선소 독자 추진 난항</div>
+        <div class="am"><span class="asrc">해사신문</span><span class="atm">2026.11.29 17:15</span></div>
+        <span class="au">https://is.gd/ZZG7uP</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/78vAfT" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">HD현대 효자 된 조선···배당 4000억 주던 정유는 ‘0원’</div>
+        <div class="am"><span class="asrc">시사저널e</span><span class="atm">2026.11.29 10:41</span></div>
+        <span class="au">https://is.gd/78vAfT</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/8Unvg3" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">HD현대오일뱅크, 내년까지 AWS 클라우드로 플랫폼 운영 전환</div>
+        <div class="am"><span class="asrc">매일경제 마켓</span><span class="atm">2026.11.27 14:41</span></div>
+        <span class="au">https://is.gd/8Unvg3</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">DL</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/cdaDzA" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">DL케미칼 카리플렉스 매각 계기로 신사업 찾는다, &quot;포트폴리오 고도화 추진&quot;</div>
+        <div class="am"><span class="asrc">비즈니스포스트</span><span class="atm">2026.11.29 08:00</span></div>
+        <span class="au">https://is.gd/cdaDzA</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/zyC5Q7" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">이해욱 DL그룹 회장, 심야에 직원 400여명 소집</div>
+        <div class="am"><span class="asrc">연합인포맥스</span><span class="atm">2026.11.28 14:56</span></div>
+        <span class="au">https://is.gd/zyC5Q7</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/lCbqzO" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">DL그룹 회장, 실적 부진 지적하다 한밤중 직원 수백명 호출</div>
+        <div class="am"><span class="asrc">Chosunbiz</span><span class="atm">2026.11.28 13:09</span></div>
+        <span class="au">https://is.gd/lCbqzO</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">한진그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/tIdzqS" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">항공사는 날고 빙그레는 녹았다…엇갈린 4분기 실적 전망치</div>
+        <div class="am"><span class="asrc">한국경제</span><span class="atm">2026.11.29 14:13</span></div>
+        <span class="au">https://is.gd/tIdzqS</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/dUb3Nh" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">김해·가덕도 거점공항 육성 ..한진그룹 통합 LCC 본사 부산 결정</div>
+        <div class="am"><span class="asrc">시사코리아</span><span class="atm">2026.11.29 11:18</span></div>
+        <span class="au">https://is.gd/dUb3Nh</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/rqaVHU" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">통합 진에어, 부산 거점 확대…국제선 수익성 확보 관건</div>
+        <div class="am"><span class="asrc">뉴스투데이</span><span class="atm">2026.11.28 06:31</span></div>
+        <span class="au">https://is.gd/rqaVHU</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">LS그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/0VCaBQ" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">전력기기만이 아니었다…LS·효성 상표권 수익 늘린 계열사는</div>
+        <div class="am"><span class="asrc">지디넷코리아</span><span class="atm">2026.11.29 12:22</span></div>
+        <span class="au">https://is.gd/0VCaBQ</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/a3XIKX" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">美·싱가포르서 잇단 대형 수주…K전선, 해외 초고압 전력망 공략 순항 중</div>
+        <div class="am"><span class="asrc">스트레이트뉴스</span><span class="atm">2026.11.27 17:00</span></div>
+        <span class="au">https://is.gd/a3XIKX</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/UqFH1l" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">[LS그룹 인사추적]② 구소희 3년 만에 상무 승진… 최원진 전무 지주사 합류</div>
+        <div class="am"><span class="asrc">뉴스클레임</span><span class="atm">2026.11.27 16:26</span></div>
+        <span class="au">https://is.gd/UqFH1l</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">신세계그룹</div>
+    <div class="nsc">1건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202611271522587560104669" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">신세계I&amp;C 노사 첫 상견례, 교섭원칙 합의…노조 출범 넉 달만</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.11.27 15:31</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">CJ그룹</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/8mPNz4" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">CJ제일제당, 바닐라코와 협업해 'PHA PLANET' 팝업</div>
+        <div class="am"><span class="asrc">매일경제 마켓</span><span class="atm">2026.11.29 11:13</span></div>
+        <span class="au">https://is.gd/8mPNz4</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/JExJ5d" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">CJ대한통운, 국내 최대 민간 특송통</div>
+        <div class="am"><span class="asrc">이투데이</span><span class="atm">2026.11.29 10:30</span></div>
+        <span class="au">https://is.gd/JExJ5d</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/82vw78" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">'블랙아웃'은 피했지만…SO·PP 콘텐츠료 갈등 불씨는 여전</div>
+        <div class="am"><span class="asrc">연합뉴스 한민족센터</span><span class="atm">2026.11.29 06:45</span></div>
+        <span class="au">https://is.gd/82vw78</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">하나은행</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/uvskeN" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">이번 주 은행장 인선 ‘슈퍼위크’… KB·신한·하나 잇따라 후보 발표</div>
+        <div class="am"><span class="asrc">Chosunbiz</span><span class="atm">2026.11.29 10:01</span></div>
+        <span class="au">https://is.gd/uvskeN</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/18sXYX" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">하나은행, 말레이시아 은행과 맞손…韓 기업 아세안 진출 지원</div>
+        <div class="am"><span class="asrc">더구루</span><span class="atm">2026.11.29 00:00</span></div>
+        <span class="au">https://is.gd/18sXYX</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://www.thebell.co.kr/front/newsview.asp?code=00&amp;key=202611262307575440106988" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">하나은행, 더플레이어스CC 인수금융 1000억 협상</div>
+        <div class="am"><span class="asrc">더벨</span><span class="atm">2026.11.27 09:46</span></div>
+        <span class="au">https://www.thebell.co.kr/front/newsview.asp?code=00...</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+<div class="ns">
+  <div class="nsh">
+    <div class="nsk">하나금융</div>
+    <div class="nsc">3건</div>
+  </div>
+  <div class="sb">
+    <a class="art" href="https://is.gd/sCC1g9" target="_blank" rel="noopener">
+      <div class="an">01</div>
+      <div class="ac">
+        <div class="ah">증권사 순위 흔드는 토스증권</div>
+        <div class="am"><span class="asrc">DFT 대한금융신문</span><span class="atm">2026.11.30 05:50</span></div>
+        <span class="au">https://is.gd/sCC1g9</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/gAHVzM" target="_blank" rel="noopener">
+      <div class="an">02</div>
+      <div class="ac">
+        <div class="ah">하나금융 함영주 회장 '남녀고용평등법 위반' 확정 불구 회장직 유지</div>
+        <div class="am"><span class="asrc">르몽드디플로마티크</span><span class="atm">2026.11.30 04:48</span></div>
+        <span class="au">https://is.gd/gAHVzM</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+    <a class="art" href="https://is.gd/J0ys0F" target="_blank" rel="noopener">
+      <div class="an">03</div>
+      <div class="ac">
+        <div class="ah">연임이냐 물갈이냐… 은행장 막판 레이스 - 머니투데이</div>
+        <div class="am"><span class="asrc">머니투데이</span><span class="atm">2026.11.30 03:48</span></div>
+        <span class="au">https://is.gd/J0ys0F</span>
+      </div>
+      <div class="aa">&#8250;</div>
+    </a>
+  </div>
+</div>
+
+<div class="tbn">
+  <div class="i">📩</div>
+  <div class="t">더벨 기사에 대한 추가 정보가 필요하신 경우 별도 요청 부탁드립니다.</div>
+</div>
+
+<div class="nft">
+  <div class="ffi">🏢</div>
+  <div class="fft">
+    <div class="ffn">BRIEF<span>CAST</span> · Project Synergy 주요뉴스</div>
+    <div class="ffs">Google News RSS · 24시간 이내 기사 · is.gd URL 단축<br>시황: 전일 종가 / 전전일 대비 등락</div>
+  </div>
+  <div class="ffd">2026.11.30&#10;2026년 11월 30일 07:30 생성</div>
+</div>
+<div class="pad"></div>
+
+</div>
+</body>
+</html>
